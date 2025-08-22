@@ -1,0 +1,241 @@
+/* index.css */
+
+/* 전체 기본 스타일 초기화 (Reset) */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+/* 기존 .terminal 스타일 유지하면서 뒤로가기 버튼 위치 조절 */
+.terminal {
+  position: relative;
+  background-color: rgba(34, 34, 34, 0.8); /* 80% 불투명 */
+  width: 100vw;
+  max-width: 800px;
+  height: 80vh;
+  box-shadow: 0 0 10px #555;
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+  border-radius: 8px;
+  z-index: 1; /* 배경보다 위에 오도록 */
+  justify-content: center;
+  align-items: center;
+}
+
+.back-button {
+  position: absolute;       /* 터미널 내부에서 배치 */
+  top: 80px;                /* 위에서 20px */
+  right: 20px;              /* 오른쪽에서 20px */
+  padding: 6px 10px;
+  font-size: 0.85rem;
+  background-color: transparent; /* 배경 제거 */
+  color: #fef0ef;
+  border: none;             /* 테두리 제거 */
+  border-radius: 4px;
+  cursor: pointer;
+  z-index: 10;
+  transition: color 0.3s;
+}
+
+.back-button:hover {
+  color: #aaa; /* hover 시 약간 흐리게 */
+}
+
+/* 홈 화면용 컨테이너 */
+.home-container {
+  display: flex;
+  justify-content: center;      /* 수평 중앙 */
+  align-items: center;          /* 수직 중앙 */
+  flex-direction: column;       /* 수직 정렬 */
+  height: 100vh;                /* 화면 전체 높이 */
+  padding-top: 0;               /* 기존 상단 여백 제거 */
+  text-align: center;           /* 텍스트 중앙 정렬 */
+  position: relative;
+  z-index: 2;                   /* 배경보다 위에 */
+}
+
+/* 로고 스타일 - 줄바꿈 안 되게, 크기도 약간 줄임 */
+.logo {
+  font-weight: 900;
+  font-size: 2rem; /* 4rem → 3rem으로 축소 */
+  letter-spacing: 0.8rem; /* 간격도 약간 줄임 */
+  margin-bottom: 2rem;
+  color: #222222;
+  font-family: 'Fira Code', monospace, sans-serif;
+  text-transform: lowercase;
+  user-select: none;
+  white-space: nowrap; /* 줄바꿈 방지 */
+  
+}
+
+/* 버튼 메뉴 세로 배열, 버튼 높이 크게 */
+.menu {
+   margin-top: 2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 18px; /* 버튼 사이 간격 */
+  width: 150px; /* 버튼 너비 고정 */
+}
+
+.menu button {
+  background-color: transparent;
+  border: 1px solid #fef0ef;
+  color: #fef0ef;
+  font-family: sans-serif;
+  padding: 12px 0; /* 세로 패딩 증가 */
+  font-size: 16px; /* 버튼 글자 키움 */
+  transition: background-color 0.3s, color 0.3s;
+  border-radius: 4px;
+  cursor: pointer;
+  width: 100%;
+  text-align: center;
+}
+
+.menu button:hover {
+  background-color: #fef0ef;
+  color: #111;
+}
+
+/* 기본 폰트 및 배경 설정 */
+body.vanta-active {
+  background: none !important;
+}
+body {
+  font-family: 'GowunDodum-Regular.ttf';
+  font-weight: normal;
+  font-style: normal;
+  font-size: 1rem;
+   line-height: 24px;
+  background-color: #111;
+  background-image: url('/images/image4.jpg');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  color: #fff;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* 타이틀 (글리치) */
+.hero {
+  position: relative;
+  width: 100%;
+  height: 400px;
+}
+
+.hero-title {
+  position: absolute;
+  top: 25%; /* 🔼 중앙(50%)에서 위쪽으로 올림 */
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-family: 'Orbitron', sans-serif;
+  font-size: 3rem;
+  color: white;
+  z-index: 10; /* 메뉴나 배경 위로 */
+}
+
+@keyframes glitch {
+  0% { transform: translate(0,0); }
+  20% { transform: translate(-2px,2px); }
+  40% { transform: translate(2px,-1px); }
+  60% { transform: translate(-1px,1px); }
+  80% { transform: translate(1px,-2px); }
+  100% { transform: translate(0,0); }
+}
+.hero-title::before {
+  animation: glitch 0.3s infinite;
+}
+
+/* 링크 스타일 */
+a {
+  color: #007acc;
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+/* 컨테이너 공통 */
+.container {
+  width: 90%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 1rem 0;
+}
+
+/* 제목 스타일 */
+h1, h2, h3, h4, h5, h6 {
+  font-weight: 700;
+  margin-bottom: 1rem;
+  color: #fef0ef;
+}
+
+/* 버튼 스타일 */
+
+/* 버튼 스타일 */
+button {
+  font-family: 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
+  padding: 0.75rem 2rem;
+  font-size: 1rem;
+  background-color: rgba(255, 255, 255, 0.1);
+  color: #fef0ef;
+  border: 1px solid #888;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  width: 200px;
+  text-align: center;
+}
+
+button:hover {
+  background-color: rgba(255, 255, 255, 0.25);
+  border-color: #ccc;
+}
+
+/* 입력폼 스타일 */
+input, select, textarea {
+  padding: 0.5rem;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  font-size: 1rem;
+  width: 100%;
+  margin-bottom: 1rem;
+  transition: border-color 0.3s ease;
+}
+
+input:focus, select:focus, textarea:focus {
+  outline: none;
+  border-color: #007acc;
+}
+
+/* 리스트 스타일 */
+ul {
+  list-style: inside disc;
+  margin-bottom: 1rem;
+}
+
+
+@media (max-width: 600px) {
+  .logo {
+    font-size: 1.5rem;
+    letter-spacing: 0.4rem;
+  }
+  .menu {
+    width: 100px;
+  }
+}
+
+.vanta-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: radial-gradient(circle, rgba(255,255,240,0.1) 0%, transparent 70%);
+  pointer-events: none; /* 클릭 방해 안 하게 */
+  z-index: 0; /* Vanta보다 위에, 콘텐츠보다 아래 */
+}

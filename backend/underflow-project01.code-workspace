@@ -1,0 +1,19 @@
+{
+	"folders": [
+		{
+			"path": "../../underflow-project01"
+		},
+		{
+			"path": "../../underflow-api"
+		},
+		{
+			"path": "../../Clang"
+		},
+		{
+			"path": ".."
+		}
+	],
+	"settings": {
+		"liveServer.settings.multiRootWorkspaceName": "underflow-project01"
+	}
+}
